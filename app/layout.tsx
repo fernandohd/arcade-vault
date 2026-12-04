@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Press_Start_2P, Courier_Prime } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/components/auth-context";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
