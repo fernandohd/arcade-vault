@@ -39,4 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.sf/orgs/00Dg500000CkLSLEA3/metadata-catalog/
+.sf/
+.sfdx/
