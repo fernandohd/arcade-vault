@@ -6,20 +6,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Arcade Vault** - An online gaming platform for competing for high scores. Built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS 4.
 
-## Commands
-
-```bash
-# Development
-npm run dev          # Start dev server with Turbopack
-
-# Build & Production
-npm run build        # Production build
-npm run start        # Start production server
-
-# Code Quality
-npm run lint         # Run ESLint (uses next/core-web-vitals + next/typescript configs)
-```
-
 ## Architecture
 
 ### Tech Stack
@@ -68,6 +54,7 @@ public/             # Static assets (SVGs)
 - Skills from `Klerith/fernando-skills` are used
 - No test framework configured yet
 - No `.blocks/` directory exists yet (reusable script blocks per AGENTS.md)
+- Uses **Frontend Design** skill (/frontend-design) for all user interfaces designs 
 
 ## Git
 - No git repository initialized yet
