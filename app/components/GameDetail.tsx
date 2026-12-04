@@ -55,8 +55,29 @@ export function GameDetail({ id, navigate }: GameDetailProps) {
             <div><div className="l">Dificultad</div><div className="v" style={{ color: "var(--yellow)", textShadow: "0 0 6px rgba(245,255,0,0.5)" }}>★ ★ ★ ☆ ☆</div></div>
           </div>
           <div className="detail-actions">
-            <button className="btn xl pulse" onClick={() => navigate({ name: "player", id: game.id })}>▶  JUGAR AHORA</button>
+            <button className="btn xl pulse" onClick={() => {
+              console.log("JUGAR AHORA: GamePlayer excluido del MVP -> se mantiene en GameDetail");
+            }}>▶  JUGAR AHORA (Sandbox MVP)</button>
             <button className="btn ghost lg" onClick={() => navigate({ name: "biblioteca" })}>VOLVER AL VAULT</button>
+          </div>
+
+          {/* MVP Exclusión Message */}
+          <div style={{
+            gridColumn: "1 / -1",
+            padding: "24px",
+            background: "var(--bg-2)",
+            border: "1px solid var(--magenta)",
+            borderRadius: "12px",
+            textAlign: "center",
+            marginTop: "8px"
+          }}>
+            <div className="pixel" style={{ fontSize: 11, color: "var(--magenta)", marginBottom: 8 }}>
+              ⚠️ MODO SANDBOX MVP
+            </div>
+            <p style={{ fontSize: 13, color: "var(--ink-faint)" }}>
+              El componente {game.title} está excluido del alcance del MVP de Arcade Vault.
+              Mejoras futuras incluirán el {game.title} completo con arena, enemigos, escalado de dificultad y sistemas de puntaje.
+            </p>
           </div>
         </div>
       </div>

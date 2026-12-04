@@ -54,6 +54,24 @@ export default function Home() {
     screen = <Library navigate={navigate} />;
   } else if (route.name === "detalle") {
     screen = <GameDetail id={route.id ?? ""} navigate={navigate} />;
+  } else if (route.name === "player") {
+    screen = (
+      <div style={{
+        padding: "64px 32px",
+        maxWidth: "1200px",
+        margin: "32px auto",
+        textAlign: "center",
+        color: "var(--ink-dim)"
+      }}>
+        <h1 className="pixel" style={{ fontSize: 24, marginBottom: 16 }}>BOTÓN EN SANDBOX</h1>
+        <p>
+          Esta pantalla Placeholder explica que el componente de juego {route.id ?? "this game"} está excluido del MVP.
+        </p>
+        <button className="btn" onClick={() => navigate({ name: "biblioteca" })}>
+          VOLVER A LA BIBLIOTECA
+        </button>
+      </div>
+    );
   } else if (route.name === "auth") {
     screen = <Auth navigate={navigate} onLogin={handleLogin} />;
   } else if (route.name === "salon") {
