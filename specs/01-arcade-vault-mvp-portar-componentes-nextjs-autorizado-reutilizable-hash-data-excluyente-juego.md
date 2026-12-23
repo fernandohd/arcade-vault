@@ -1,5 +1,5 @@
 ---
-state: Aprobado
+state: Implementado
 date: 2026-12-04
 objective: Portar los componentes del MVP de Arcade Vault de references/templates/ al nuevo enrutamiento y estilos de Next.js como un clon visual, manteniendo los tres componentes reutilizables (Nav, Auth, App), usando un proveedor de autenticación, navegación basada en hashes, y un data set estático, pero excluyendo el componente de juego (GamePlayer) en este MVP.
 
@@ -10,7 +10,7 @@ Depends on: (none)
 
 ## Header
 
-**Estado:** Aprobado  
+**Estado:** Implementado  
 **Fecha:** 2026-12-04  
 **Objetivo:** Portar los componentes del MVP de Arcade Vault de `references/templates/` al nuevo enrutamiento y estilos de Next.js como un clon visual, manteniendo los tres componentes reutilizables (`Nav`, `Auth`, `App`), usando un proveedor de autenticación, navegación basada en hashes, y un data set estático, pero excluyendo el componente de juego (`GamePlayer`) en este MVP.
 
