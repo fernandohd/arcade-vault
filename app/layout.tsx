@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Press_Start_2P, Courier_Prime } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/components/auth-context";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }
