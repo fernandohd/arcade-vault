@@ -7,6 +7,7 @@ import { Auth } from "@/components/Auth";
 import { Library } from "@/components/Library";
 import { GameDetail } from "@/components/GameDetail";
 import { HallOfFame } from "@/components/HallOfFame";
+import { HomeVault } from "@/components/home-vault";
 
 type Route = { name: string; id?: string };
 
@@ -49,6 +50,13 @@ export default function Home() {
     } catch {}
   };
 
+  // Render the vault home at the top, then the regular content
+  const homeSection = (
+    <section className="home-vault-section fade-in">
+      <HomeVault navigate={navigate} />
+    </section>
+  );
+
   let screen = null;
   if (route.name === "biblioteca") {
     screen = <Library navigate={navigate} />;
@@ -81,7 +89,16 @@ export default function Home() {
   return (
     <>
       <Nav route={route} navigate={navigate} user={user} onSignOut={handleSignOut} />
-      <main className="av-main">{screen}</main>
+      <main className="av-main">
+        {route.name === "home" || route.name === "biblioteca" ? (
+          <>
+            {homeSection}
+            {screen}
+          </>
+        ) : (
+          screen
+        )}
+      </main>
       <footer
         style={{
           borderTop: "1px solid var(--line)",
