@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-context";
 import { Nav } from "@/components/Nav";
 import { Auth } from "@/components/Auth";
@@ -12,10 +13,13 @@ type Route = { name: string; id?: string };
 
 export default function Home() {
   const { user, setUser } = useAuth();
+  const router = useRouter();
+  const hydrated = useRef(false);
 
   const [route, setRoute] = useState<Route>(() => {
+    if (typeof location === "undefined") return { name: "biblioteca" };
+    const h = location.hash.replace(/^#/, "");
     try {
-      const h = typeof location !== "undefined" ? location.hash.replace(/^#/, "") : "";
       if (h) return JSON.parse(decodeURIComponent(h));
     } catch {}
     return { name: "biblioteca" };
@@ -23,11 +27,31 @@ export default function Home() {
 
   useEffect(() => {
     if (typeof location === "undefined") return;
-    location.hash = encodeURIComponent(JSON.stringify(route));
+    // Skip the initial mount write so the URL stays clean on first load
+    // (no encoded hash appended to / or /games).
+    if (!hydrated.current) {
+      hydrated.current = true;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    const current = location.hash.replace(/^#/, "");
+    const desired = encodeURIComponent(JSON.stringify(route));
+    if (current !== desired) {
+      location.hash = desired;
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route]);
 
-  const navigate = (r: Route) => setRoute(r);
+  const navigate = (r: Route) => {
+    if (r.name === "biblioteca" && window.location.pathname === "/games") {
+      return;
+    }
+    if (r.name === "home" && window.location.pathname === "/games") {
+      router.push("/");
+      return;
+    }
+    setRoute(r);
+  };
 
   const handleLogin = (u: { name: string } | null) => {
     setUser(u);

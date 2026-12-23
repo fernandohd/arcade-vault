@@ -1,11 +1,11 @@
 ---
-state: Aprobado
+state: Implementado
 ---
 # 01-home-vault-redesign
 
 ## Date: 2026-12-23
 
-## State: Aprobado
+## State: Implementado
 
 ## One-sentence objective
 Rediseñar la home page para que tenga estilo vault inspirado en las referencias home-about, y trasladar la home actual a la ruta /games.
